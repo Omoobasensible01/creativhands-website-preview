@@ -169,10 +169,10 @@ export default function Contact() {
                 </p>
               )}
               {sent && (
-                <p className="form-success" role="status">
-                  Your enquiry is ready in WhatsApp. Review the message and
-                  press Send to submit it to CreativHands.
-                </p>
+                <div className="form-success" role="status">
+                  WhatsApp should open with your enquiry. Review the message and press Send to submit it to CreativHands. If it did not open, use the link below.
+                  <br /><a href={whatsappUrl} target="_blank" rel="noreferrer">Open WhatsApp enquiry ↗</a>
+                </div>
               )}
               <p className="form-note">
                 Submitting opens WhatsApp with your enquiry details pre-filled.
