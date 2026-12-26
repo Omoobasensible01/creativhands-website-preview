@@ -26,7 +26,8 @@ export default function SiteShell({ active, children }: Props) {
         <meta property="og:title" content="CreativHands — Creativity Builds Brands" />
         <meta property="og:description" content="Creative thinking and digital precision for distinctive brands, websites and growth-focused digital experiences." />
         <meta property="og:type" content="website" />
-        <link rel="icon" type="image/svg+xml" href="/creativhands-website-preview/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="64x64" href="/creativhands-website-preview/creativhands-icon.png" />
+        <link rel="apple-touch-icon" href="/creativhands-website-preview/creativhands-icon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <a className="skip-link" href="#main-content">Skip to content</a>
