@@ -4,6 +4,7 @@ import SiteShell from '../components/SiteShell';
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -29,9 +30,12 @@ export default function Contact() {
       brief;
     setError('');
     setSent(true);
-    window.open(
+    const destination =
       'https://wa.me/message/4OYE4UEKFTS4N1?text=' +
-        encodeURIComponent(message),
+      encodeURIComponent(message);
+    setWhatsappUrl(destination);
+    window.open(
+      destination,
       '_blank',
       'noopener,noreferrer'
     );
@@ -41,7 +45,7 @@ export default function Contact() {
       <main>
         <section className="page-hero">
           <div className="section-wrap">
-            <p className="eyebrow">05 / START A CONVERSATION</p>
+            <p className="eyebrow">06 / START A CONVERSATION</p>
             <h1>
               Have a project
               <br />
