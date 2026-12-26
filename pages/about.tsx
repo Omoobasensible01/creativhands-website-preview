@@ -6,7 +6,7 @@ export default function About() {
       <main>
         <section className="page-hero">
           <div className="section-wrap">
-            <p className="eyebrow">04 / THE STUDIO</p>
+            <p className="eyebrow">05 / THE STUDIO</p>
             <h1>
               Creative hands.
               <br />
