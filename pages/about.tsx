@@ -3,7 +3,7 @@ import SiteShell from '../components/SiteShell';
 export default function About() {
   return (
     <SiteShell active="About">
-      <main>
+      <main id="main-content">
         <section className="page-hero">
           <div className="section-wrap">
             <p className="eyebrow">05 / THE STUDIO</p>
