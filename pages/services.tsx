@@ -3,8 +3,8 @@ import SiteShell from '../components/SiteShell';
 const services = [
   [
     '01',
-    'Branding & brand identity',
-    'Strategy, naming support, visual identity, brand guidelines and consistent brand applications.',
+    'Brand strategy & identity',
+    'Positioning, naming support, visual identity, brand guidelines and a clear system for consistent brand expression.',
   ],
   [
     '02',
@@ -34,7 +34,7 @@ const services = [
   [
     '07',
     'Social media management',
-    'Content planning, page management and consistent publishing to build an active brand presence.',
+    'Content planning, page management and consistent publishing, with optional motion-video packages for brands that want more dynamic social content.',
   ],
   [
     '08',
@@ -51,12 +51,17 @@ const services = [
     'Email automation',
     'Automated email journeys that help businesses welcome, nurture and follow up with prospects.',
   ],
+  [
+    '11',
+    'Brand applications',
+    'Branded stationery, marketing collateral, campaign assets and practical visual applications that keep your identity consistent.',
+  ],
 ];
 
 export default function Services() {
   return (
     <SiteShell active="Services">
-      <main>
+      <main id="main-content">
         <section className="page-hero">
           <div className="section-wrap">
             <p className="eyebrow">03 / OUR SERVICES</p>
