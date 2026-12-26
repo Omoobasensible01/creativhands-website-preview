@@ -43,9 +43,8 @@ export default function Home() {
                 <span>CH / STUDIO</span>
                 <span>EST. 2021</span>
               </div>
-              <div className="art-glyph">
-                C<span>H</span>
-              </div>
+              <img className="hero-mark" src="/creativhands-website-preview/favicon.svg" alt="CreativHands hand-mark symbol" />
+              <div className="hero-art-copy">IDEAS<br /><em>INTO</em><br />IMPACT</div>
               <div className="art-bottom">
                 <span>IDEAS INTO IMPACT</span>
                 <span>01 — 05</span>
