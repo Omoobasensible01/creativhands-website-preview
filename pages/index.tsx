@@ -3,7 +3,7 @@ import SiteShell from '../components/SiteShell';
 export default function Home() {
   return (
     <SiteShell active="Home">
-      <main>
+      <main id="main-content">
         <section className="hero section-wrap">
           <div className="hero-orbit orbit-one" />
           <div className="hero-orbit orbit-two" />
