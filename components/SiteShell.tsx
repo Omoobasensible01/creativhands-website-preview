@@ -1,0 +1,123 @@
+import Head from 'next/head';
+import type { ReactNode } from 'react';
+
+type Props = { active: string; children: ReactNode };
+
+const links = [
+  ['Home', '/'],
+  ['Our Work', '/work/'],
+  ['Services', '/services/'],
+  ['Approach', '/approach/'],
+  ['About', '/about/'],
+  ['Contact', '/contact/'],
+];
+
+export default function SiteShell({ active, children }: Props) {
+  return (
+    <>
+      <Head>
+        <title>{active} | CreativHands — Creativity Builds Brands</title>
+        <meta
+          name="description"
+          content="CreativHands is a creative and digital studio building distinctive brands, websites and growth-focused digital experiences."
+        />
+        <meta name="theme-color" content="#082A3B" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+      <header className="site-header">
+        <a className="brand" href="/creativhands-website-preview/" aria-label="CreativHands home">
+          <span className="brand-mark">
+            C<span style={{ fontSize: '14px' }}>H</span>
+          </span>
+          <span>
+            CreativHands<small>CREATIVE & DIGITAL STUDIO</small>
+          </span>
+        </a>
+        <nav className="nav" aria-label="Main navigation">
+          {links.map(([label, href]) => (
+            <a
+              key={label}
+              className={active === label ? 'active' : ''}
+              href={href}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a className="header-cta" href="/creativhands-website-preview/contact/">
+          LET'S TALK ↗
+        </a>
+      </header>
+      {children}
+      <footer className="site-footer">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a className="brand" href="/creativhands-website-preview/">
+              <span className="brand-mark">
+                C<span style={{ fontSize: '14px' }}>H</span>
+              </span>
+              <span>
+                CreativHands<small>CREATIVE & DIGITAL STUDIO</small>
+              </span>
+            </a>
+            <p>
+              Creative thinking and digital precision for brands ready to move
+              forward.
+            </p>
+          </div>
+          <div className="footer-col">
+            <strong>EXPLORE</strong>
+            <a href="/creativhands-website-preview/">Home</a>
+            <a href="/creativhands-website-preview/work/">Our Work</a>
+            <a href="/creativhands-website-preview/services/">Services</a>
+            <a href="/creativhands-website-preview/about/">About</a>
+          </div>
+          <div className="footer-col">
+            <strong>WHAT WE DO</strong>
+            <a href="/creativhands-website-preview/services/">Branding</a>
+            <a href="/creativhands-website-preview/services/">Web Design</a>
+            <a href="/creativhands-website-preview/services/">Digital Marketing</a>
+            <a href="/creativhands-website-preview/services/">Content & Creative</a>
+          </div>
+          <div className="footer-col">
+            <strong>CONNECT</strong>
+            <a
+              href="https://wa.me/message/4OYE4UEKFTS4N1"
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp ↗
+            </a>
+            <a
+              href="https://instagram.com/creativhandsstudio"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Instagram ↗
+            </a>
+            <a
+              href="https://www.tiktok.com/@creativhandsstudio"
+              target="_blank"
+              rel="noreferrer"
+            >
+              TikTok ↗
+            </a>
+            <a
+              href="https://getcreativnow.com.ng"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Current website ↗
+            </a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} CreativHands. All rights reserved.
+          </span>
+          <span>BUILT ON IDEAS. DESIGNED FOR IMPACT.</span>
+        </div>
+      </footer>
+    </>
+  );
+}
