@@ -22,16 +22,12 @@ export default function SiteShell({ active, children }: Props) {
           content="CreativHands is a creative and digital studio building distinctive brands, websites and growth-focused digital experiences."
         />
         <meta name="theme-color" content="#082A3B" />
+        <link rel="icon" type="image/svg+xml" href="/creativhands-website-preview/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <header className="site-header">
         <a className="brand" href="/creativhands-website-preview/" aria-label="CreativHands home">
-          <span className="brand-mark">
-            C<span style={{ fontSize: '14px' }}>H</span>
-          </span>
-          <span>
-            CreativHands<small>CREATIVE & DIGITAL STUDIO</small>
-          </span>
+          <img className="brand-logo" src="/creativhands-website-preview/creativhands-logo.svg" alt="CreativHands Digital Marketing Agency" />
         </a>
         <nav className="nav" aria-label="Main navigation">
           {links.map(([label, href]) => (
@@ -53,12 +49,7 @@ export default function SiteShell({ active, children }: Props) {
         <div className="footer-top">
           <div className="footer-brand">
             <a className="brand" href="/creativhands-website-preview/">
-              <span className="brand-mark">
-                C<span style={{ fontSize: '14px' }}>H</span>
-              </span>
-              <span>
-                CreativHands<small>CREATIVE & DIGITAL STUDIO</small>
-              </span>
+              <img className="brand-logo" src="/creativhands-website-preview/creativhands-logo.svg" alt="CreativHands Digital Marketing Agency" />
             </a>
             <p>
               Creative thinking and digital precision for brands ready to move
