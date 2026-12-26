@@ -9,7 +9,7 @@ const steps = [
 export default function Approach() {
   return (
     <SiteShell active="Approach">
-      <main>
+      <main id="main-content">
         <section className="page-hero"><div className="section-wrap">
           <p className="eyebrow">04 / HOW WE WORK</p>
           <h1>Good work starts<br /><em>with clear thinking.</em></h1>
