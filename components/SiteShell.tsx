@@ -22,9 +22,14 @@ export default function SiteShell({ active, children }: Props) {
           content="CreativHands is a creative and digital studio building distinctive brands, websites and growth-focused digital experiences."
         />
         <meta name="theme-color" content="#082A3B" />
+        <meta property="og:site_name" content="CreativHands" />
+        <meta property="og:title" content="CreativHands — Creativity Builds Brands" />
+        <meta property="og:description" content="Creative thinking and digital precision for distinctive brands, websites and growth-focused digital experiences." />
+        <meta property="og:type" content="website" />
         <link rel="icon" type="image/svg+xml" href="/creativhands-website-preview/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <a className="brand" href="/creativhands-website-preview/" aria-label="CreativHands home">
           <img className="brand-logo" src="/creativhands-website-preview/creativhands-logo.svg" alt="CreativHands Digital Marketing Agency" />
@@ -61,6 +66,7 @@ export default function SiteShell({ active, children }: Props) {
             <a href="/creativhands-website-preview/">Home</a>
             <a href="/creativhands-website-preview/work/">Our Work</a>
             <a href="/creativhands-website-preview/services/">Services</a>
+            <a href="/creativhands-website-preview/approach/">Approach</a>
             <a href="/creativhands-website-preview/about/">About</a>
           </div>
           <div className="footer-col">
