@@ -60,7 +60,7 @@ const projects = [
 export default function Work() {
   return (
     <SiteShell active="Our Work">
-      <main>
+      <main id="main-content">
         <section className="page-hero">
           <div className="section-wrap">
             <p className="eyebrow">02 / SELECTED WORK</p>
@@ -71,7 +71,8 @@ export default function Work() {
             </h1>
             <p>
               A selection of brand identity, campaign design and digital
-              storytelling. Each project is labelled clearly so you can see what
+              storytelling. These editorial previews introduce each project. Actual
+              campaign artwork and case-study imagery will be added as approved. Each project is labelled clearly so you can see what
               is complete, conceptual or still in production.
             </p>
           </div>
@@ -117,9 +118,7 @@ export default function Work() {
           <div className="work-footnote">
             <strong>Portfolio transparency:</strong> Orbit Clothings is a
             concept demonstration. The Business Connect NG video advert is in
-            progress. Other listed assets are CreativHands or presentation work;
-            any third-party contact details and placeholders will be checked
-            before public release.
+            progress. The graphic panels above are editorial placeholders, not reproductions of final client artwork. Replace them with approved project images before using this page as a full visual case-study portfolio.
           </div>
         </section>
       </main>
