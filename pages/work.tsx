@@ -87,7 +87,7 @@ export default function Work() {
             {projects.map((project, i) => (
               <article className="work-card" key={project.title}>
                 <div className={'work-visual ' + project.cls}>
-                  <span className="visual-tag">{project.tag}</span>
+                  <span className="visual-tag">PROJECT PREVIEW / {project.tag}</span>
                   <div className="visual-ring" />
                   <div
                     className="visual-type"
