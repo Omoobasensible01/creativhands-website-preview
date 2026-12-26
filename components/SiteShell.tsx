@@ -4,12 +4,12 @@ import type { ReactNode } from 'react';
 type Props = { active: string; children: ReactNode };
 
 const links = [
-  ['Home', '/'],
-  ['Our Work', '/work/'],
-  ['Services', '/services/'],
-  ['Approach', '/approach/'],
-  ['About', '/about/'],
-  ['Contact', '/contact/'],
+  ['Home', '/creativhands-website-preview/'],
+  ['Our Work', '/creativhands-website-preview/work/'],
+  ['Services', '/creativhands-website-preview/services/'],
+  ['Approach', '/creativhands-website-preview/approach/'],
+  ['About', '/creativhands-website-preview/about/'],
+  ['Contact', '/creativhands-website-preview/contact/'],
 ];
 
 export default function SiteShell({ active, children }: Props) {
