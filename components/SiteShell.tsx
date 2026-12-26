@@ -39,6 +39,7 @@ export default function SiteShell({ active, children }: Props) {
             <a
               key={label}
               className={active === label ? 'active' : ''}
+              aria-current={active === label ? 'page' : undefined}
               href={href}
             >
               {label}
@@ -68,6 +69,7 @@ export default function SiteShell({ active, children }: Props) {
             <a href="/creativhands-website-preview/services/">Services</a>
             <a href="/creativhands-website-preview/approach/">Approach</a>
             <a href="/creativhands-website-preview/about/">About</a>
+            <a href="/creativhands-website-preview/contact/">Contact</a>
           </div>
           <div className="footer-col">
             <strong>WHAT WE DO</strong>
