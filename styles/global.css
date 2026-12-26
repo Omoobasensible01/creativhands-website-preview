@@ -1178,3 +1178,9 @@ h2 em {
  .hero h1{font-size:56px}
  .process-grid{grid-template-columns:1fr}
 }
+
+
+/* WhatsApp enquiry draft fallback */
+.draft-label{display:block;margin:16px 0 7px;font-size:9px;font-weight:700;letter-spacing:.12em;color:#53666f}
+.whatsapp-draft{display:block;width:100%;min-height:150px;padding:12px;border:1px solid #d8d7ce;background:var(--cream);color:var(--navy);font:12px/1.65 'DM Sans',sans-serif;resize:vertical}
+.copy-draft{margin-top:10px;border:0;cursor:pointer}
