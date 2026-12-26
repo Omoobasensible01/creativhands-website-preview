@@ -5,6 +5,7 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const [whatsappUrl, setWhatsappUrl] = useState('');
+  const [draftMessage, setDraftMessage] = useState('');
   function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -30,10 +31,9 @@ export default function Contact() {
       brief;
     setError('');
     setSent(true);
-    const destination =
-      'https://wa.me/message/4OYE4UEKFTS4N1?text=' +
-      encodeURIComponent(message);
+    const destination = 'https://wa.me/message/4OYE4UEKFTS4N1';
     setWhatsappUrl(destination);
+    setDraftMessage(message);
     window.open(
       destination,
       '_blank',
@@ -125,13 +125,14 @@ export default function Contact() {
                     <option value="" disabled>
                       Select a service
                     </option>
-                    <option>Branding & brand identity</option>
+                    <option>Brand strategy & identity</option>
+                    <option>Brand applications</option>
                     <option>Website design</option>
                     <option>E-commerce website</option>
                     <option>Graphic design</option>
                     <option>Video & content editing</option>
                     <option>Social media management</option>
-                    <option>Digital advertising</option>
+                    <option>Social media advertising</option>
                     <option>SEO</option>
                     <option>Lead generation</option>
                     <option>Email automation</option>
@@ -170,8 +171,11 @@ export default function Contact() {
               )}
               {sent && (
                 <div className="form-success" role="status">
-                  WhatsApp should open with your enquiry. Review the message and press Send to submit it to CreativHands. If it did not open, use the link below.
-                  <br /><a href={whatsappUrl} target="_blank" rel="noreferrer">Open WhatsApp enquiry ↗</a>
+                  WhatsApp should open your CreativHands chat. The short link does not support a per-enquiry message parameter, so copy the draft below and paste it into WhatsApp before sending.
+                  <br /><a href={whatsappUrl} target="_blank" rel="noreferrer">Open WhatsApp chat ↗</a>
+                  <label className="draft-label" htmlFor="whatsapp-draft">YOUR ENQUIRY MESSAGE</label>
+                  <textarea id="whatsapp-draft" className="whatsapp-draft" readOnly value={draftMessage} rows={7} onFocus={(event) => event.currentTarget.select()} />
+                  <button className="button button-gold copy-draft" type="button" onClick={() => navigator.clipboard?.writeText(draftMessage).catch(() => {})}>Copy enquiry text</button>
                 </div>
               )}
               <p className="form-note">
