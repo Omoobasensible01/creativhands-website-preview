@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 type Props = { active: string; children: ReactNode };
@@ -13,6 +14,33 @@ const links = [
 ];
 
 export default function SiteShell({ active, children }: Props) {
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const selectors = ['main > section', '.hero-copy', '.hero-art', '.capability', '.process-card', '.value-card', '.service-row', '.work-card', '.community-inner', '.about-grid', '.contact-grid', '.closing-cta'];
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(selectors.join(',')));
+    elements.forEach((element, index) => {
+      element.dataset.reveal = 'true';
+      if (element.matches('.capability, .process-card, .value-card, .service-row, .work-card')) {
+        element.style.setProperty('--reveal-delay', String((index % 4) * 75) + 'ms');
+      }
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    elements.forEach((element) => observer.observe(element));
+    document.documentElement.classList.add('motion-ready');
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('motion-ready');
+    };
+  }, []);
+
   return (
     <>
       <Head>
