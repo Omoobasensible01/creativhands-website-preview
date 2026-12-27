@@ -1254,3 +1254,35 @@ h2 em {
     min-height: 280px;
   }
 }
+
+
+/* Accessible, interactive portfolio category filters */
+.filter-pill {
+  appearance: none;
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.filter-pill:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+.filter-pill.selected:hover {
+  background: var(--navy);
+  color: var(--cream);
+}
+.filter-pill:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.work-empty {
+  grid-column: 1 / -1;
+  padding: 34px 0;
+  color: #687981;
+  font-size: 13px;
+}
