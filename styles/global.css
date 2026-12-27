@@ -1184,3 +1184,73 @@ h2 em {
 .draft-label{display:block;margin:16px 0 7px;font-size:9px;font-weight:700;letter-spacing:.12em;color:#53666f}
 .whatsapp-draft{display:block;width:100%;min-height:150px;padding:12px;border:1px solid #d8d7ce;background:var(--cream);color:var(--navy);font:12px/1.65 'DM Sans',sans-serif;resize:vertical}
 .copy-draft{margin-top:10px;border:0;cursor:pointer}
+
+
+/* Business Connect NG home-page feature */
+.community-section {
+  background: #f0ede5;
+  padding: 86px 0;
+}
+.community-inner {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 82px);
+}
+.community-visual {
+  min-height: 350px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  background: #0a2d3c;
+  color: var(--gold);
+}
+.community-visual-type {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font: italic clamp(43px, 5.5vw, 68px)/0.98 'Playfair Display', serif;
+  letter-spacing: -0.06em;
+}
+.community-visual-type em {
+  color: var(--cream);
+}
+.community-copy .eyebrow {
+  color: #9a741d;
+}
+.community-copy h2 {
+  margin: 18px 0 20px;
+  color: var(--navy);
+  font: 700 clamp(34px, 4vw, 50px)/1.12 Manrope, sans-serif;
+  letter-spacing: -0.06em;
+}
+.community-copy h2 em {
+  color: #b58a22;
+}
+.community-copy > p:not(.eyebrow) {
+  max-width: 500px;
+  margin: 0 0 27px;
+  color: #687981;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.community-copy .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 850px) {
+  .community-section {
+    padding: 64px 0;
+  }
+  .community-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .community-visual {
+    min-height: 280px;
+  }
+}
