@@ -39,7 +39,7 @@ function ProjectGallery({ project, index }: { project: Project; index: number })
   const [active, setActive] = useState(0);
   const touchStart = useRef<number | null>(null);
   const images = [0, 1].map((variant) => artwork(project, index, variant));
-  const move = (direction) => setActive((current) => (current + direction + images.length) % images.length);
+  const move = (direction: number) => setActive((current) => (current + direction + images.length) % images.length);
   return (
     <div className="work-gallery" aria-label={project.title + ' image gallery'}
       onTouchStart={(event) => { touchStart.current = event.touches[0].clientX; }}
