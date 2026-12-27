@@ -43,7 +43,7 @@ function App(){
     }catch(e){setError(e instanceof Error?e.message:"Unable to load dashboard data.");}
     finally{setLoading(false);}
   }
-  useEffect(()=>{if(!demo)load();},[demo]);
+  useEffect(()=>{if(demo){const samples:Lead[]=[{id:"demo-1",full_name:"Amina Bello",email:"amina@example.com",service:"Website design",status:"new",created_at:new Date().toISOString()},{id:"demo-2",full_name:"Tunde Adebayo",email:"tunde@example.com",service:"Brand identity",status:"qualified",created_at:new Date(Date.now()-86400000).toISOString()},{id:"demo-3",full_name:"Moyo Stores",email:"hello@moyostores.example",service:"E-commerce website",status:"proposal_sent",created_at:new Date(Date.now()-172800000).toISOString()}];setLeads(samples);setMetrics({totalLeads:12,newLeads:5,qualifiedLeads:3,convertedClients:2,recent:samples});setLoading(false);}else{load();}},[demo]);
   async function createLead(e:React.FormEvent){
     e.preventDefault();
     if(demo){const row={...form,id:crypto.randomUUID(),status:"new",created_at:new Date().toISOString()};setLeads(p=>[row,...p]);setMetrics(p=>({...p,totalLeads:p.totalLeads+1,newLeads:p.newLeads+1,recent:[row,...p.recent].slice(0,6)}));setShowNew(false);return;}
