@@ -205,7 +205,7 @@ export default function Contact() {
                 </div>
               )}
               <p className="form-note">
-                Submitting opens WhatsApp with your enquiry details pre-filled.
+                Submitting opens your CreativHands WhatsApp chat and prepares your enquiry text for you to copy and send.
                 Your message is only sent when you press Send in WhatsApp.
               </p>
             </form>
