@@ -131,15 +131,15 @@ export default function Contact() {
                     id="whatsapp"
                     name="whatsapp"
                     type="tel"
-                    placeholder="+234 801 234 5678"
+                    placeholder="e.g. +234 801 234 5678 (include country code)"
                     autoComplete="tel"
                   />
                 </div>
                 <div className="form-field">
                   <label htmlFor="returnContact">HOW SHOULD WE CONTACT YOU BACK?</label>
                   <select id="returnContact" name="returnContact" defaultValue="">
-                    <option value="">Choose a preferred option</option>
-                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="">Select how you would like us to reach you</option>
+                    <option value="WhatsApp">WhatsApp message</option>
                     <option value="Phone call">Phone call</option>
                     <option value="Email">Email</option>
                     <option value="No preference">No preference</option>
