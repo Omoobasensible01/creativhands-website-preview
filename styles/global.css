@@ -1426,3 +1426,65 @@ h2 em {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* CreativHands motion system — lightweight CSS + native IntersectionObserver */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 680ms cubic-bezier(.2,.7,.2,1), transform 680ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.motion-ready [data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.motion-ready .hero-copy[data-reveal] { transform: translate3d(-22px, 0, 0); }
+.motion-ready .hero-art[data-reveal] { transform: translate3d(22px, 0, 0) scale(.985); }
+.motion-ready .hero-copy[data-reveal].is-visible,
+.motion-ready .hero-art[data-reveal].is-visible { transform: translate3d(0, 0, 0) scale(1); }
+
+.hero-art .art-frame { animation: ch-float 7s ease-in-out infinite; transform-origin: center; }
+.hero-orbit.orbit-one { animation: ch-orbit 34s linear infinite; }
+.hero-orbit.orbit-two { animation: ch-orbit 48s linear infinite reverse; }
+.hero-art .art-stamp { animation: ch-stamp 5.5s ease-in-out infinite; }
+.page-hero:after, .feature-band:after { animation: ch-drift 16s ease-in-out infinite alternate; }
+
+.nav a { position: relative; }
+.nav a:not(.active)::after {
+  content: ''; position: absolute; left: 0; right: 100%; bottom: -7px;
+  height: 1px; background: var(--gold); transition: right 220ms ease;
+}
+.nav a:not(.active):hover::after { right: 0; }
+.work-card { transition: transform 320ms ease; }
+.work-card:hover { transform: translateY(-5px); }
+.work-gallery-image { will-change: opacity, transform; }
+.capability, .process-card, .value-card {
+  transition: border-color 220ms ease, transform 260ms ease;
+}
+.capability:hover, .process-card:hover, .value-card:hover {
+  transform: translateY(-4px); border-color: rgba(181,138,34,.55);
+}
+@keyframes ch-float {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-9px) rotate(1deg); }
+}
+@keyframes ch-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ch-stamp {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(-6deg) translateY(-5px); }
+}
+@keyframes ch-drift {
+  from { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  to { transform: translate3d(-12px, 10px, 0) rotate(2deg); }
+}
+@media (max-width: 620px) {
+  .hero-art .art-frame { animation-duration: 9s; }
+  .work-card:hover, .capability:hover, .process-card:hover, .value-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  .motion-ready [data-reveal] { opacity: 1 !important; transform: none !important; will-change: auto; }
+}
