@@ -1,9 +1,28 @@
+import { useState } from 'react';
 import SiteShell from '../components/SiteShell';
+
+// Add future portfolio entries here and assign one or more matching categories.
+// A project appears whenever its category is selected.
+const filters = [
+  { id: 'all', label: 'ALL PROJECTS' },
+  { id: 'branding', label: 'BRANDING' },
+  { id: 'web-design', label: 'WEBSITE DESIGN' },
+  { id: 'ecommerce', label: 'E-COMMERCE' },
+  { id: 'seo', label: 'SEO' },
+  { id: 'graphic-design', label: 'GRAPHIC DESIGN' },
+  { id: 'video-content', label: 'VIDEO & CONTENT' },
+  { id: 'social-media', label: 'SOCIAL MEDIA' },
+  { id: 'advertising', label: 'ADVERTISING' },
+  { id: 'lead-generation', label: 'LEAD GENERATION' },
+  { id: 'email-automation', label: 'EMAIL AUTOMATION' },
+  { id: 'brand-applications', label: 'BRAND APPLICATIONS' },
+];
 
 const projects = [
   {
     title: "Danny's HairLuxe",
     type: 'Brand identity',
+    categories: ['branding', 'graphic-design', 'brand-applications'],
     status: 'Ready to showcase',
     cls: 'navy',
     tag: 'BRAND SYSTEM / PRESENTATION',
@@ -13,6 +32,7 @@ const projects = [
   {
     title: 'CreativHands Campaigns',
     type: 'Educational content',
+    categories: ['campaigns', 'graphic-design', 'social-media'],
     status: 'Ready to showcase',
     cls: 'gold',
     tag: 'EDUCATION / SOCIAL CAMPAIGN',
@@ -22,6 +42,7 @@ const projects = [
   {
     title: 'Orbit Clothings',
     type: 'Brand identity concept',
+    categories: ['branding', 'graphic-design', 'brand-applications'],
     status: 'Concept demonstration',
     cls: 'cream',
     tag: 'CONCEPT / FASHION IDENTITY',
@@ -31,6 +52,7 @@ const projects = [
   {
     title: 'CreativHands Promotional Assets',
     type: 'Promotional campaign',
+    categories: ['campaigns', 'graphic-design', 'advertising', 'social-media'],
     status: 'Ready to showcase',
     cls: 'navy',
     tag: 'PROMOTION / CREATIVE ASSETS',
@@ -40,6 +62,7 @@ const projects = [
   {
     title: 'Business Connect NG Video Advert',
     type: 'Video production',
+    categories: ['video-content', 'social-media', 'advertising'],
     status: 'In progress',
     cls: 'gold',
     tag: 'MOTION / VIDEO STORY',
@@ -49,6 +72,12 @@ const projects = [
 ];
 
 export default function Work() {
+  const [activeFilter, setActiveFilter] = useState('all');
+  const visibleProjects =
+    activeFilter === 'all'
+      ? projects
+      : projects.filter((project) => project.categories.includes(activeFilter));
+
   return (
     <SiteShell active="Our Work">
       <main id="main-content">
@@ -69,14 +98,22 @@ export default function Work() {
           </div>
         </section>
         <section className="section-wrap page-content">
-          <div className="filter-row">
-            <span className="filter-pill selected">ALL PROJECTS · 05</span>
-            <span className="filter-pill">BRANDING</span>
-            <span className="filter-pill">CAMPAIGNS</span>
-            <span className="filter-pill">VIDEO</span>
+          <div className="filter-row" aria-label="Filter projects by service">
+            {filters.map((filter) => (
+              <button
+                className={'filter-pill' + (activeFilter === filter.id ? ' selected' : '')}
+                type="button"
+                key={filter.id}
+                aria-pressed={activeFilter === filter.id}
+                onClick={() => setActiveFilter(filter.id)}
+              >
+                {filter.label}
+                {filter.id === 'all' ? ' · ' + projects.length.toString().padStart(2, '0') : ''}
+              </button>
+            ))}
           </div>
-          <div className="work-grid">
-            {projects.map((project, i) => (
+          <div className="work-grid" aria-live="polite">
+            {visibleProjects.map((project, i) => (
               <article className="work-card" key={project.title}>
                 <div className={'work-visual ' + project.cls}>
                   <span className="visual-tag">PROJECT PREVIEW / {project.tag}</span>
@@ -85,7 +122,7 @@ export default function Work() {
                     className="visual-type"
                     dangerouslySetInnerHTML={{ __html: project.art }}
                   />
-                  <span className="visual-no">CH / 0{i + 1}</span>
+                  <span className="visual-no">CH / {String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <div className="work-meta">
                   <h3>{project.title}</h3>
@@ -105,6 +142,9 @@ export default function Work() {
                 <p className="work-desc">{project.desc}</p>
               </article>
             ))}
+            {visibleProjects.length === 0 && (
+              <p className="work-empty">No projects in this category yet. New work will appear here as it is added.</p>
+            )}
           </div>
           <div className="work-footnote">
             <strong>Portfolio transparency:</strong> Orbit Clothings is a
