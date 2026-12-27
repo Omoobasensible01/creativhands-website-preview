@@ -36,7 +36,7 @@ function artwork(project, index, variant) {
 }
 function ProjectGallery({ project, index }) {
   const [active, setActive] = useState(0);
-  const touchStart = useRef(null);
+  const touchStart = useRef<number | null>(null);
   const images = [0, 1].map((variant) => artwork(project, index, variant));
   const move = (direction) => setActive((current) => (current + direction + images.length) % images.length);
   return (
