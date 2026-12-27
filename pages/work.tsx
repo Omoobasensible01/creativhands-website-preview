@@ -10,7 +10,7 @@ const filters = [
   { id: 'lead-generation', label: 'LEAD GENERATION' }, { id: 'email-automation', label: 'EMAIL AUTOMATION' },
   { id: 'brand-applications', label: 'BRAND APPLICATIONS' },
 ];
-const projects = [
+type Project = { title: string; type: string; key: string; line: string; categories: string[]; status: string; desc: string; };\nconst projects: Project[] = [
   { title: "Danny's HairLuxe", type: 'Brand identity', key: 'HAIRLUXE', line: 'Beauty with intention.', categories: ['branding','graphic-design','brand-applications'], status: 'Ready to showcase', desc: 'A multi-page brand identity presentation exploring a polished, contemporary beauty brand system. Final public case study should use approved contact details and remove presentation placeholders.' },
   { title: 'CreativHands Campaigns', type: 'Educational content', key: 'LEARN / APPLY / GROW', line: 'Make ideas work harder.', categories: ['campaigns','graphic-design','social-media'], status: 'Ready to showcase', desc: 'A collection of educational carousel content designed to make digital marketing concepts easier for business owners and creators to understand.' },
   { title: 'Orbit Clothings', type: 'Brand identity concept', key: 'ORBIT CLOTHINGS', line: 'Move in your own orbit.', categories: ['branding','graphic-design','brand-applications'], status: 'Concept demonstration', desc: 'A self-directed fashion brand identity exploration. Presented transparently as a concept demonstration, not commissioned client work.' },
@@ -22,7 +22,7 @@ const projects = [
   { title: 'Ileya Properties Africa', type: 'Real estate SaaS / website concept', key: 'DIGITAL PRODUCT / REAL ESTATE', line: 'Where Africa finds home.', categories: ['web-design','brand-applications'], status: 'In progress', desc: 'An AI-assisted real estate marketing and operations platform concept, including realtor-facing workflows and a planned dashboard experience. Presented as an ongoing digital product project.' },
   { title: 'Business Connect NG Video Advert', type: 'Video production', key: 'MOTION / VIDEO STORY', line: 'A story in every frame.', categories: ['video-content','social-media','advertising'], status: 'In progress', desc: 'A six-scene cinematic community advert currently in production. This project will be updated when the final video is complete.' },
 ];
-function artwork(project, index, variant) {
+function artwork(project: Project, index: number, variant: number) {
   const dark = (index + variant) % 3 !== 1;
   const bg = dark ? '#082A3B' : '#F8F6F1';
   const fg = dark ? '#F8F6F1' : '#082A3B';
@@ -34,7 +34,7 @@ function artwork(project, index, variant) {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760"><rect width="1200" height="760" fill="' + bg + '"/><g stroke="' + fg + '" opacity=".07"><path d="M0 190H1200M0 380H1200M0 570H1200M300 0V760M600 0V760M900 0V760"/></g>' + pattern + '<text x="72" y="78" fill="' + fg + '" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="5">CREATIVHANDS / SELECTED WORK</text><text x="74" y="170" fill="' + accent + '" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">' + project.key + '</text><text x="72" y="350" fill="' + fg + '" font-family="Georgia,serif" font-size="76" font-style="italic">' + title + '</text><path d="M72 430H520" stroke="' + accent + '" stroke-width="3"/><text x="74" y="495" fill="' + fg + '" opacity=".78" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">' + project.title.toUpperCase() + '</text><text x="74" y="700" fill="' + fg + '" opacity=".6" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">PROJECT VISUAL STUDY / ' + (variant + 1) + ' OF 2</text><text x="1110" y="700" text-anchor="end" fill="' + fg + '" opacity=".6" font-family="Arial,sans-serif" font-size="14">CH / ' + String(index + 1).padStart(2, '0') + '</text></svg>';
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
-function ProjectGallery({ project, index }) {
+function ProjectGallery({ project, index }: { project: Project; index: number }) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<number | null>(null);
   const images = [0, 1].map((variant) => artwork(project, index, variant));
