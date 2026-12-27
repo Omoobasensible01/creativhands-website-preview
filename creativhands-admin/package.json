@@ -1,0 +1,19 @@
+{
+  "name": "creativhands-admin-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute creativhands-business --file=./schema.sql --remote"
+  },
+  "dependencies": {
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20261227.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}
