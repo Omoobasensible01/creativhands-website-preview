@@ -10,7 +10,8 @@ const filters = [
   { id: 'lead-generation', label: 'LEAD GENERATION' }, { id: 'email-automation', label: 'EMAIL AUTOMATION' },
   { id: 'brand-applications', label: 'BRAND APPLICATIONS' },
 ];
-type Project = { title: string; type: string; key: string; line: string; categories: string[]; status: string; desc: string; };\nconst projects: Project[] = [
+type Project = { title: string; type: string; key: string; line: string; categories: string[]; status: string; desc: string; };
+const projects: Project[] = [
   { title: "Danny's HairLuxe", type: 'Brand identity', key: 'HAIRLUXE', line: 'Beauty with intention.', categories: ['branding','graphic-design','brand-applications'], status: 'Ready to showcase', desc: 'A multi-page brand identity presentation exploring a polished, contemporary beauty brand system. Final public case study should use approved contact details and remove presentation placeholders.' },
   { title: 'CreativHands Campaigns', type: 'Educational content', key: 'LEARN / APPLY / GROW', line: 'Make ideas work harder.', categories: ['campaigns','graphic-design','social-media'], status: 'Ready to showcase', desc: 'A collection of educational carousel content designed to make digital marketing concepts easier for business owners and creators to understand.' },
   { title: 'Orbit Clothings', type: 'Brand identity concept', key: 'ORBIT CLOTHINGS', line: 'Move in your own orbit.', categories: ['branding','graphic-design','brand-applications'], status: 'Concept demonstration', desc: 'A self-directed fashion brand identity exploration. Presented transparently as a concept demonstration, not commissioned client work.' },
