@@ -1,0 +1,11 @@
+name = "creativhands-admin-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-27"
+
+[vars]
+ADMIN_EMAIL = "admin@getcreativnow.com.ng"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "creativhands-business"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
