@@ -6,6 +6,7 @@ import SiteShell from '../components/SiteShell';
 const filters = [
   { id: 'all', label: 'ALL PROJECTS' },
   { id: 'branding', label: 'BRANDING' },
+  { id: 'campaigns', label: 'CAMPAIGNS' },
   { id: 'web-design', label: 'WEBSITE DESIGN' },
   { id: 'ecommerce', label: 'E-COMMERCE' },
   { id: 'seo', label: 'SEO' },
