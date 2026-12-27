@@ -199,8 +199,11 @@ export default function Work() {
           </div>
           <div className="work-footnote">
             <strong>Portfolio transparency:</strong> Orbit Clothings is a
-            concept demonstration. The Business Connect NG video advert is in
-            progress. The Business Connect NG community feature now lives on the home page. The graphic panels above are editorial placeholders, not reproductions of final client artwork. Replace them with approved project images before using this page as a full visual case-study portfolio.
+            concept demonstration. Projects marked in progress or awaiting final
+            production confirmation are labelled accordingly. The Business Connect NG
+            community feature also appears on the home page. The graphic panels above
+            are editorial placeholders, not reproductions of final project artwork;
+            replace them with approved project images as they become available.
           </div>
         </section>
       </main>
