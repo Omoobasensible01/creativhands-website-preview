@@ -44,6 +44,9 @@ export default function SiteShell({ active, children }: Props) {
   return (
     <>
       <Head>
+        {active === 'Home' && (
+          <meta name="business-profile-verification" content="RW_tY7c7sk0_khb4V0FNlFSvRR32I53rWO5u4B9_6wM" />
+        )}
         <title>{active} | CreativHands — Creativity Builds Brands</title>
         <meta
           name="description"
