@@ -13,6 +13,8 @@ export default function Contact() {
     const email = String(data.get('email') || '').trim();
     const service = String(data.get('service') || '').trim();
     const budget = String(data.get('budget') || '').trim();
+    const whatsapp = String(data.get('whatsapp') || '').trim();
+    const returnContact = String(data.get('returnContact') || '').trim();
     const brief = String(data.get('brief') || '').trim();
     if (!name || !email || !service || !brief) {
       setError('Please complete your name, email, service and project brief.');
@@ -27,6 +29,10 @@ export default function Contact() {
       service +
       '\nBudget: ' +
       (budget || 'Not specified') +
+      '\nWhatsApp number: ' +
+      (whatsapp || 'Not provided') +
+      '\nPreferred return contact: ' +
+      (returnContact || 'No preference') +
       '\nProject brief: ' +
       brief;
     setError('');
@@ -118,6 +124,26 @@ export default function Contact() {
                     placeholder="you@example.com"
                     required
                   />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="whatsapp">WHATSAPP NUMBER</label>
+                  <input
+                    id="whatsapp"
+                    name="whatsapp"
+                    type="tel"
+                    placeholder="+234 801 234 5678"
+                    autoComplete="tel"
+                  />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="returnContact">HOW SHOULD WE CONTACT YOU BACK?</label>
+                  <select id="returnContact" name="returnContact" defaultValue="">
+                    <option value="">Choose a preferred option</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Phone call">Phone call</option>
+                    <option value="Email">Email</option>
+                    <option value="No preference">No preference</option>
+                  </select>
                 </div>
                 <div className="form-field">
                   <label htmlFor="service">WHAT DO YOU NEED? *</label>
