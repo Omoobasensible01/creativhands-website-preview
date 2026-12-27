@@ -125,6 +125,36 @@ export default function Home() {
             </article>
           </div>
         </section>
+        <section className="community-section">
+          <div className="section-wrap community-inner">
+            <div className="community-visual">
+              <span className="visual-tag">COMMUNITY / BRAND STORY</span>
+              <div className="visual-ring" />
+              <div className="community-visual-type">
+                Connect.<br />Collaborate.<br /><em>Grow.</em>
+              </div>
+              <span className="visual-no">BUSINESS CONNECT NG</span>
+            </div>
+            <div className="community-copy">
+              <p className="eyebrow">A COMMUNITY BY CREATIVHANDS</p>
+              <h2>Good connections<br /><em>create opportunities.</em></h2>
+              <p>
+                Business Connect NG brings entrepreneurs, freelancers,
+                professionals and business owners together to connect, share
+                ideas, collaborate and grow. Join the WhatsApp community and
+                become part of the conversation.
+              </p>
+              <a
+                className="button button-gold"
+                href="https://chat.whatsapp.com/FelwRHhMQmGAT2O2qQu3tI"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Join the WhatsApp Group <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
         <section className="feature-band">
           <div className="section-wrap feature-inner">
             <div>
