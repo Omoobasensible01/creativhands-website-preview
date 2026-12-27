@@ -20,15 +20,6 @@ const projects = [
     desc: 'A collection of educational carousel content designed to make digital marketing concepts easier for business owners and creators to understand.',
   },
   {
-    title: 'Business Connect NG',
-    type: 'Community branding',
-    status: 'Ready to showcase',
-    cls: 'blue',
-    tag: 'COMMUNITY / BRAND STORY',
-    art: 'Connect.<br/>Collaborate.<br/><em>Grow.</em>',
-    desc: 'Community identity and social campaign assets created to bring entrepreneurs, freelancers and professionals into one business network.',
-  },
-  {
     title: 'Orbit Clothings',
     type: 'Brand identity concept',
     status: 'Concept demonstration',
@@ -79,7 +70,7 @@ export default function Work() {
         </section>
         <section className="section-wrap page-content">
           <div className="filter-row">
-            <span className="filter-pill selected">ALL PROJECTS · 06</span>
+            <span className="filter-pill selected">ALL PROJECTS · 05</span>
             <span className="filter-pill">BRANDING</span>
             <span className="filter-pill">CAMPAIGNS</span>
             <span className="filter-pill">VIDEO</span>
@@ -118,7 +109,7 @@ export default function Work() {
           <div className="work-footnote">
             <strong>Portfolio transparency:</strong> Orbit Clothings is a
             concept demonstration. The Business Connect NG video advert is in
-            progress. The graphic panels above are editorial placeholders, not reproductions of final client artwork. Replace them with approved project images before using this page as a full visual case-study portfolio.
+            progress. The Business Connect NG community feature now lives on the home page. The graphic panels above are editorial placeholders, not reproductions of final client artwork. Replace them with approved project images before using this page as a full visual case-study portfolio.
           </div>
         </section>
       </main>
