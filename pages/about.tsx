@@ -88,7 +88,7 @@ export default function About() {
               Creative work should do more than fill a space. It should help
               people understand, remember and act.
             </p>
-            <a className="button button-outline" href="/creativhands-website-preview/contact/">
+            <a className="button button-outline" href="/contact/">
               Work with us <span>↗</span>
             </a>
           </div>
