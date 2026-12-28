@@ -121,7 +121,7 @@ export default function Services() {
             </article>
           </div>
           <div style={{ marginTop: 58 }}>
-            <a className="button button-gold" href="/creativhands-website-preview/contact/">
+            <a className="button button-gold" href="/contact/">
               Discuss a project <span>↗</span>
             </a>
           </div>
