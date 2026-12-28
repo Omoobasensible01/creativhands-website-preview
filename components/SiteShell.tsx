@@ -5,12 +5,12 @@ import type { ReactNode } from 'react';
 type Props = { active: string; children: ReactNode };
 
 const links = [
-  ['Home', '/creativhands-website-preview/'],
-  ['Our Work', '/creativhands-website-preview/work/'],
-  ['Services', '/creativhands-website-preview/services/'],
-  ['Approach', '/creativhands-website-preview/approach/'],
-  ['About', '/creativhands-website-preview/about/'],
-  ['Contact', '/creativhands-website-preview/contact/'],
+  ['Home', '/'],
+  ['Our Work', '/work/'],
+  ['Services', '/services/'],
+  ['Approach', '/approach/'],
+  ['About', '/about/'],
+  ['Contact', '/contact/'],
 ];
 
 export default function SiteShell({ active, children }: Props) {
@@ -57,14 +57,14 @@ export default function SiteShell({ active, children }: Props) {
         <meta property="og:title" content="CreativHands — Creativity Builds Brands" />
         <meta property="og:description" content="Creative thinking and digital precision for distinctive brands, websites and growth-focused digital experiences." />
         <meta property="og:type" content="website" />
-        <link rel="icon" type="image/svg+xml" href="/creativhands-website-preview/favicon.svg?v=4" />
-        <link rel="apple-touch-icon" href="/creativhands-website-preview/creativhands-icon.png?v=4" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+        <link rel="apple-touch-icon" href="/creativhands-icon.png?v=4" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
-        <a className="brand" href="/creativhands-website-preview/" aria-label="CreativHands home">
-          <img className="brand-logo" src="/creativhands-website-preview/creativhands-logo.svg" alt="CreativHands Digital Marketing Agency" />
+        <a className="brand" href="/" aria-label="CreativHands home">
+          <img className="brand-logo" src="/creativhands-logo.svg" alt="CreativHands Digital Marketing Agency" />
         </a>
         <nav className="nav" aria-label="Main navigation">
           {links.map(([label, href]) => (
@@ -78,7 +78,7 @@ export default function SiteShell({ active, children }: Props) {
             </a>
           ))}
         </nav>
-        <a className="header-cta" href="/creativhands-website-preview/contact/">
+        <a className="header-cta" href="/contact/">
           LET'S TALK ↗
         </a>
       </header>
@@ -86,8 +86,8 @@ export default function SiteShell({ active, children }: Props) {
       <footer className="site-footer">
         <div className="footer-top">
           <div className="footer-brand">
-            <a className="brand" href="/creativhands-website-preview/">
-              <img className="brand-logo" src="/creativhands-website-preview/creativhands-logo.svg" alt="CreativHands Digital Marketing Agency" />
+            <a className="brand" href="/">
+              <img className="brand-logo" src="/creativhands-logo.svg" alt="CreativHands Digital Marketing Agency" />
             </a>
             <p>
               Creative thinking and digital precision for brands ready to move
@@ -96,19 +96,19 @@ export default function SiteShell({ active, children }: Props) {
           </div>
           <div className="footer-col">
             <strong>EXPLORE</strong>
-            <a href="/creativhands-website-preview/">Home</a>
-            <a href="/creativhands-website-preview/work/">Our Work</a>
-            <a href="/creativhands-website-preview/services/">Services</a>
-            <a href="/creativhands-website-preview/approach/">Approach</a>
-            <a href="/creativhands-website-preview/about/">About</a>
-            <a href="/creativhands-website-preview/contact/">Contact</a>
+            <a href="/">Home</a>
+            <a href="/work/">Our Work</a>
+            <a href="/services/">Services</a>
+            <a href="/approach/">Approach</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
           </div>
           <div className="footer-col">
             <strong>WHAT WE DO</strong>
-            <a href="/creativhands-website-preview/services/">Branding</a>
-            <a href="/creativhands-website-preview/services/">Web Design</a>
-            <a href="/creativhands-website-preview/services/">Digital Marketing</a>
-            <a href="/creativhands-website-preview/services/">Content & Creative</a>
+            <a href="/services/">Branding</a>
+            <a href="/services/">Web Design</a>
+            <a href="/services/">Digital Marketing</a>
+            <a href="/services/">Content & Creative</a>
           </div>
           <div className="footer-col">
             <strong>CONNECT</strong>
