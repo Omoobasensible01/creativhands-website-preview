@@ -46,7 +46,7 @@ export default function Approach() {
               <h2>Clarity in the plan.<br /><em>Care in the details.</em></h2>
             </div>
             <p>We value honest communication, considered creative decisions and work that is useful beyond the moment it is delivered.</p>
-            <a className="button button-outline" href="/creativhands-website-preview/contact/">Start a conversation <span>↗</span></a>
+            <a className="button button-outline" href="/contact/">Start a conversation <span>↗</span></a>
           </div>
         </section>
       </main>
