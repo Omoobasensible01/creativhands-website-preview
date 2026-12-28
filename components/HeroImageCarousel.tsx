@@ -10,6 +10,8 @@ const MAX_HERO_IMAGES = 10;
 export default function HeroImageCarousel() {
   const [images, setImages] = useState<HeroImage[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
+  const transitionTimer = useRef<number | null>(null);
   const pointerStart = useRef<number | null>(null);
 
   useEffect(() => {
@@ -31,17 +33,27 @@ export default function HeroImageCarousel() {
     return () => { cancelled = true; };
   }, []);
 
+  const goTo = (nextIndex: number) => {
+    if (nextIndex === activeIndex) return;
+    setOutgoingIndex(activeIndex);
+    setActiveIndex(nextIndex);
+    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+    transitionTimer.current = window.setTimeout(() => setOutgoingIndex(null), 900);
+  };
+
   useEffect(() => {
     if (images.length < 2) return;
-    const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % images.length);
-    }, 5600);
-    return () => window.clearInterval(interval);
-  }, [images.length]);
+    const timer = window.setTimeout(() => goTo((activeIndex + 1) % images.length), 5600);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, images.length]);
+
+  useEffect(() => () => {
+    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+  }, []);
 
   const move = (direction: number) => {
     if (images.length < 2) return;
-    setActiveIndex((current) => (current + direction + images.length) % images.length);
+    goTo((activeIndex + direction + images.length) % images.length);
   };
 
   if (!images.length) {
@@ -70,6 +82,16 @@ export default function HeroImageCarousel() {
     >
       <div className="hero-carousel-topline"><span>CH / SELECTED WORK</span><span>CREATIVE PORTFOLIO</span></div>
       <div className="hero-carousel-stage">
+        {outgoingIndex !== null && images[outgoingIndex] && (
+          <img
+            key={images[outgoingIndex].url + '-outgoing'}
+            className="hero-carousel-image hero-carousel-image-outgoing"
+            src={images[outgoingIndex].url}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
+        )}
         <img
           key={images[activeIndex].url}
           className="hero-carousel-image"
@@ -91,7 +113,7 @@ export default function HeroImageCarousel() {
                 key={image.url + index}
                 type="button"
                 className={index === activeIndex ? 'active' : ''}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => goTo(index)}
                 aria-label={`Show image ${index + 1}`}
                 aria-current={index === activeIndex ? 'true' : undefined}
               />
