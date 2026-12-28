@@ -88,7 +88,7 @@ export default function CmsPageRenderer({ page, media }: Props) {
     {page.sections.map((section) => {
       const type = section.type.toLowerCase();
       const cards = section.cards || [];
-      if (type === 'hero banner' || type === 'contact section') {
+      if (type === 'hero banner') {
         return <section className="page-hero cms-hero" key={section.id}>
           <div className="section-wrap">
             <p className="eyebrow">CREATIVHANDS / {page.name.toUpperCase()}</p>
