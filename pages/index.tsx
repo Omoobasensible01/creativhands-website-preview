@@ -22,10 +22,10 @@ export default function Home() {
               experiences and marketing that moves businesses forward.
             </p>
             <div className="hero-actions">
-              <a className="button button-gold" href="/creativhands-website-preview/work/">
+              <a className="button button-gold" href="/work/">
                 Explore our work <span>↗</span>
               </a>
-              <a className="text-link" href="/creativhands-website-preview/contact/">
+              <a className="text-link" href="/contact/">
                 Start a project <span>→</span>
               </a>
             </div>
@@ -43,7 +43,7 @@ export default function Home() {
                 <span>CH / STUDIO</span>
                 <span>EST. 2021</span>
               </div>
-              <img className="hero-mark" src="/creativhands-website-preview/favicon.svg" alt="CreativHands hand-mark symbol" />
+              <img className="hero-mark" src="/favicon.svg" alt="CreativHands hand-mark symbol" />
               <div className="hero-art-copy">IDEAS<br /><em>INTO</em><br />IMPACT</div>
               <div className="art-bottom">
                 <span>IDEAS INTO IMPACT</span>
@@ -90,7 +90,7 @@ export default function Home() {
                 CreativHands brings strategy, design and digital execution
                 together to help businesses show up with clarity and confidence.
               </p>
-              <a className="text-link dark-link" href="/creativhands-website-preview/services/">
+              <a className="text-link dark-link" href="/services/">
                 Discover our services <span>→</span>
               </a>
             </div>
@@ -170,7 +170,7 @@ export default function Home() {
               storytelling, explore a selection of creative work and concept
               explorations.
             </p>
-            <a className="button button-outline" href="/creativhands-website-preview/work/">
+            <a className="button button-outline" href="/work/">
               View the portfolio <span>↗</span>
             </a>
           </div>
@@ -182,7 +182,7 @@ export default function Home() {
             <br />
             <em>a great direction.</em>
           </h2>
-          <a className="button button-gold" href="/creativhands-website-preview/contact/">
+          <a className="button button-gold" href="/contact/">
             Tell us about your project <span>↗</span>
           </a>
         </section>
