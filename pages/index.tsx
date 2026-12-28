@@ -1,4 +1,5 @@
 import SiteShell from '../components/SiteShell';
+import HeroImageCarousel from '../components/HeroImageCarousel';
 
 export default function Home() {
   return (
@@ -38,25 +39,7 @@ export default function Home() {
             className="hero-art"
             aria-label="Abstract brand design composition"
           >
-            <div className="art-frame">
-              <div className="art-topline">
-                <span>CH / STUDIO</span>
-                <span>EST. 2021</span>
-              </div>
-              <img className="hero-mark" src="/favicon.svg" alt="CreativHands hand-mark symbol" />
-              <div className="hero-art-copy">IDEAS<br /><em>INTO</em><br />IMPACT</div>
-              <div className="art-bottom">
-                <span>IDEAS INTO IMPACT</span>
-                <span>01 — 05</span>
-              </div>
-              <div className="art-stamp">
-                MAKE
-                <br />
-                IT
-                <br />
-                <b>MATTER.</b>
-              </div>
-            </div>
+            <HeroImageCarousel />
             <div className="art-caption">
               A DIFFERENT KIND OF CREATIVE PARTNER
             </div>
