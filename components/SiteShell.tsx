@@ -1,8 +1,11 @@
 import Head from 'next/head';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import CmsPageRenderer, { CmsPage } from './CmsPageRenderer';
 import type { ReactNode } from 'react';
 
 type Props = { active: string; children: ReactNode };
+const CMS_API = 'https://api-v2.appdeploy.ai/app/dfb53240d0f141aaab';
+const pageIds: Record<string, string> = { Home: 'home', 'Our Work': 'work', Services: 'services', Approach: 'approach', About: 'about', Contact: 'contact' };
 
 const links = [
   ['Home', '/'],
@@ -14,6 +17,29 @@ const links = [
 ];
 
 export default function SiteShell({ active, children }: Props) {
+  const [cmsPage, setCmsPage] = useState<CmsPage | null>(null);
+  const [cmsMedia, setCmsMedia] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(CMS_API + '/api/public/site-content', { cache: 'no-store' })
+      .then((response) => { if (!response.ok) throw new Error('CMS unavailable'); return response.json(); })
+      .then((data: { content?: { pages?: CmsPage[]; theme?: { primary: string; accent: string; background: string; text: string } }; media?: Record<string, string> }) => {
+        if (cancelled || !data.content?.pages) return;
+        const found = data.content.pages.find((page) => page.id === pageIds[active]);
+        if (found) setCmsPage(found);
+        setCmsMedia(data.media || {});
+        if (data.content.theme) {
+          const root = document.documentElement;
+          root.style.setProperty('--cms-primary', data.content.theme.primary);
+          root.style.setProperty('--cms-accent', data.content.theme.accent);
+          root.style.setProperty('--cms-background', data.content.theme.background);
+          root.style.setProperty('--cms-text', data.content.theme.text);
+        }
+      })
+      .catch(() => { /* Existing static page remains the safe fallback. */ });
+    return () => { cancelled = true; };
+  }, [active]);
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || !('IntersectionObserver' in window)) return;
@@ -47,10 +73,10 @@ export default function SiteShell({ active, children }: Props) {
         {active === 'Home' && (
           <meta name="business-profile-verification" content="RW_tY7c7sk0_khb4V0FNlFSvRR32I53rWO5u4B9_6wM" />
         )}
-        <title>{active} | CreativHands — Creativity Builds Brands</title>
+        <title>{cmsPage?.seoTitle || `${active} | CreativHands — Creativity Builds Brands`}</title>
         <meta
           name="description"
-          content="CreativHands is a creative and digital studio building distinctive brands, websites and growth-focused digital experiences."
+          content={cmsPage?.seoDescription || "CreativHands is a creative and digital studio building distinctive brands, websites and growth-focused digital experiences."}
         />
         <meta name="theme-color" content="#082A3B" />
         <meta property="og:site_name" content="CreativHands" />
@@ -82,7 +108,7 @@ export default function SiteShell({ active, children }: Props) {
           LET'S TALK ↗
         </a>
       </header>
-      {children}
+      {cmsPage ? <CmsPageRenderer page={cmsPage} media={cmsMedia} /> : children}
       <footer className="site-footer">
         <div className="footer-top">
           <div className="footer-brand">
