@@ -1597,3 +1597,110 @@ h2 em {
 @media (prefers-reduced-motion: reduce) {
   .hero-carousel-image { animation: none; }
 }
+
+
+/* Editable CreativHands CMS sections */
+:root {
+  --cms-primary: #082A3B;
+  --cms-accent: #FFC629;
+  --cms-background: #F8F6F1;
+  --cms-text: #17323D;
+}
+.site-header {
+  background: var(--cms-primary) !important;
+}
+.site-header a,
+.site-header .nav a,
+.site-header .brand {
+  color: var(--cms-background) !important;
+}
+.site-footer {
+  background: var(--cms-primary) !important;
+  color: var(--cms-background) !important;
+}
+.button-gold {
+  background: var(--cms-accent) !important;
+  color: var(--cms-primary) !important;
+}
+.cms-page {
+  background: var(--cms-background);
+  color: var(--cms-text);
+}
+.cms-hero {
+  background: var(--cms-primary) !important;
+  color: var(--cms-background) !important;
+}
+.cms-hero h1,
+.cms-hero p,
+.cms-hero .eyebrow {
+  color: var(--cms-background);
+}
+.cms-hero h1 em {
+  color: var(--cms-accent);
+}
+.cms-page .feature-band,
+.cms-cta {
+  background: var(--cms-primary) !important;
+  color: var(--cms-background) !important;
+}
+.cms-page h2,
+.cms-page h3,
+.cms-page p {
+  color: inherit;
+}
+.cms-media {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 24px 0;
+}
+.cms-image-text .cms-media {
+  height: 100%;
+  min-height: 280px;
+  margin: 0;
+}
+.cms-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 34px;
+}
+.cms-portfolio-card {
+  padding: 22px;
+  background: rgba(8, 42, 59, 0.045);
+  border: 1px solid rgba(8, 42, 59, 0.10);
+  border-radius: 14px;
+}
+.cms-portfolio-card .cms-media {
+  aspect-ratio: 4 / 3;
+  margin: 0 0 18px;
+}
+.cms-portfolio-card h3 {
+  margin: 0 0 10px;
+}
+.cms-portfolio-card p {
+  margin: 0;
+}
+.cms-contact {
+  padding-top: 48px;
+  padding-bottom: 88px;
+}
+.cms-form-success {
+  padding: 30px;
+  border-radius: 14px;
+  background: rgba(8, 42, 59, 0.06);
+}
+.cms-enquiry-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+@media (max-width: 760px) {
+  .cms-portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  .cms-image-text .community-inner {
+    grid-template-columns: 1fr;
+  }
+}
