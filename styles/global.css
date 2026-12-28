@@ -1530,10 +1530,10 @@ h2 em {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  animation: hero-diagonal-swipe 850ms cubic-bezier(.2,.72,.22,1) both;
+  animation: hero-diagonal-swipe-in 850ms cubic-bezier(.2,.72,.22,1) both;
   pointer-events: none;
 }
-@keyframes hero-diagonal-swipe {
+@keyframes hero-diagonal-swipe-in {
   0% { opacity: 0; transform: translate(17%, -17%) scale(.96); clip-path: inset(0 0 0 100%); }
   22% { opacity: 1; clip-path: inset(0); }
   78%, 100% { opacity: 1; transform: translate(0, 0) scale(1); }
@@ -1582,7 +1582,19 @@ h2 em {
   .hero-carousel { padding: 14px 13px 12px; }
   .hero-carousel-stage { inset: 43px 13px 51px; }
   .hero-carousel-controls { left: 13px; right: 13px; bottom: 30px; }
-  .hero-carousel-topline, .hero-carousel-bottom { font-size: 7px; }
+  .hero-carousel-topline,
+.hero-carousel-image-outgoing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  animation: hero-diagonal-swipe-out 850ms cubic-bezier(.65,0,.8,.25) both;
+}
+@keyframes hero-diagonal-swipe-out {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); clip-path: inset(0); }
+  100% { opacity: 0; transform: translate(-20%, 20%) scale(.96); clip-path: inset(0 100% 100% 0); }
+}
+
+.hero-carousel-bottom { font-size: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-carousel-image { animation: none; }
