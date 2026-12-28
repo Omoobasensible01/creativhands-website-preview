@@ -73,10 +73,10 @@ export default function SiteShell({ active, children }: Props) {
         {active === 'Home' && (
           <meta name="business-profile-verification" content="RW_tY7c7sk0_khb4V0FNlFSvRR32I53rWO5u4B9_6wM" />
         )}
-        <title>{active} | CreativHands — Creativity Builds Brands</title>
+        <title>{cmsPage?.seoTitle || `${active} | CreativHands — Creativity Builds Brands`}</title>
         <meta
           name="description"
-          content="CreativHands is a creative and digital studio building distinctive brands, websites and growth-focused digital experiences."
+          content={cmsPage?.seoDescription || "CreativHands is a creative and digital studio building distinctive brands, websites and growth-focused digital experiences."}
         />
         <meta name="theme-color" content="#082A3B" />
         <meta property="og:site_name" content="CreativHands" />
