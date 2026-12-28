@@ -53,7 +53,7 @@ function EnquiryForm() {
       const result = await response.json();
       if (!response.ok) throw new Error(result?.error || 'Your enquiry could not be submitted. Please try again.');
       setSent(true);
-      event.currentTarget.reset();
+      form.reset();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Your enquiry could not be submitted. Please try WhatsApp instead.');
     } finally {
